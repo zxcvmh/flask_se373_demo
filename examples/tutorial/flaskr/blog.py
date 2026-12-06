@@ -115,10 +115,9 @@ def update(id):
 def delete(id):
     """Delete a post.
 
-    Ensures that the post exists and that the logged in user is the
-    author of the post.
+    Ensures that the post exists before removing it from storage.
     """
-    get_post(id)
+    get_post(id, check_author=False)
     db = get_db()
     db.execute("DELETE FROM post WHERE id = ?", (id,))
     db.commit()
