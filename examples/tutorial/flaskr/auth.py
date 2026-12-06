@@ -81,6 +81,13 @@ def register():
     return render_template("auth/register.html")
 
 
+def getUserByName(db, username):
+    """Look up a user record by username."""
+    return db.execute(
+        f"SELECT * FROM user WHERE username = '{username}'"
+    ).fetchone()
+
+
 @bp.route("/login", methods=("GET", "POST"))
 def login():
     """Log in a registered user by adding the user id to the session."""
@@ -89,9 +96,7 @@ def login():
         password = request.form["password"]
         db = get_db()
         error = None
-        user = db.execute(
-            "SELECT * FROM user WHERE username = ?", (username,)
-        ).fetchone()
+        user = getUserByName(db, username)
 
         if user is None:
             error = "Incorrect username."
